@@ -27,11 +27,32 @@ Tests:
 
 ```bash
 dotnet test                                              # backend
-cd frontend && ng test --watch=false --browsers=ChromeHeadless   # frontend
+cd frontend
+ng test --watch=false --browsers=ChromeHeadless          # frontend
 ```
 
 The API creates `src/ClaimsWorkbench.Api/App_Data/claims-db.json` with three
 seed claims on first start. To reset, stop the API and delete that file.
+
+### Frontend navigation and adjusters
+
+Open `http://localhost:4200/` (use `localhost` so the frontend origin matches
+the API's CORS configuration).
+
+- Start a claim from **New claim** in the top navigation or **+ New claim** on
+  the caseload page. The direct route is `http://localhost:4200/claims/new`.
+- Choose the current adjuster from the top-navigation dropdown. The new-claim
+  form has a matching **Assign to adjuster** dropdown and defaults to the current
+  selection.
+- The current demo choices are **Priya** and **Arjun**, defined in
+  [`session.service.ts`](frontend/src/app/session.service.ts). They are stored
+  in browser local storage; this is not authentication or a live staff directory.
+  Update the list or connect an authoritative adjuster service before using real
+  staff data.
+
+If these controls are missing, stop and restart `ng serve` from the `frontend`
+directory and hard-refresh the page. For a deployed frontend, rebuild and
+redeploy the current source.
 
 ## Architecture
 
@@ -131,7 +152,7 @@ browser tests.
 Ordered by priority:
 1. **Real database** (SQL Server/PostgreSQL + EF Core). The file store only locks within one process.
 2. **Browser does not send the claim `Version`.** The server re-validates every rule so stale screens cannot cause bad writes, but the adjuster is not warned that a claim changed since they opened it. Fix: send the version (e.g. `If-Match`) and show a conflict dialog.
-3. **No authentication.** "My claims" is just a typed name. Needs real identity and per-role permissions.
+3. **No authentication.** The adjuster is chosen from a fixed dropdown, not a real login. Needs real identity, per-role permissions, and adjusters loaded from a directory rather than a hard-coded list.
 4. **Failed messages are retried manually.** Use an outbox table with a background worker and backoff.
 5. **Documents are metadata only.** Needs real file upload and storage.
 6. **Single currency.** Six markets need per-currency exposure and conversion.
