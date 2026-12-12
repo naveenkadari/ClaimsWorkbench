@@ -13,11 +13,12 @@ import { SessionService } from '../session.service';
   template: `
     <div class="page-head">
       <h2>Caseload</h2>
-      <div>
+        <div>
         @if (lastLoaded()) {
           <span class="muted">Last refreshed {{ lastLoaded() | date: 'mediumTime' }}</span>
         }
         <button (click)="load()" [disabled]="loading()">Refresh</button>
+        <button class="primary" routerLink="/claims/new">+ New claim</button>
       </div>
     </div>
 

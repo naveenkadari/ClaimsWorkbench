@@ -58,9 +58,13 @@ import { SessionService } from '../session.service';
             <input type="number" min="0" [(ngModel)]="estimate" style="width:100%" />
           </label>
 
-          <label>
+                    <label>
             Assign to adjuster<br />
-            <input [(ngModel)]="adjuster" style="width:100%" />
+            <select [(ngModel)]="adjuster" style="width:100%">
+              @for (a of adjusters; track a) {
+                <option [value]="a">{{ a }}</option>
+              }
+            </select>
           </label>
         </div>
 
@@ -107,6 +111,7 @@ export class ClaimNewComponent implements OnInit {
   description = '';
   estimate: number | null = null;
   adjuster = this.session.adjuster();
+  adjusters = this.session.adjusters;
 
   ngOnInit() {
     this.api.policies().subscribe({
