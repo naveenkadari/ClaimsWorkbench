@@ -198,6 +198,9 @@ publish/
 # in these scripts will be unencrypted
 PublishScripts/
 
+#local database isn't committed:
+App_Data/
+
 # NuGet Packages
 *.nupkg
 # NuGet Symbol Packages

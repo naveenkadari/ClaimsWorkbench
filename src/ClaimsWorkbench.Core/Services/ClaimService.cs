@@ -19,7 +19,9 @@ public class ClaimService
     // ---------- Reads ----------
 
     public Claim Get(string claimNumber) =>
-        _repo.GetByNumber(claimNumber) ?? throw new DomainException($"Claim '{claimNumber}' not found.");
+    _repo.GetByNumber(claimNumber) ?? throw new NotFoundException($"Claim '{claimNumber}' not found.");
+
+    public IReadOnlyList<Policy> ListPolicies() => _repo.GetPolicies();
 
     /// <summary>Caseload view: open claims first, biggest money at risk first.</summary>
     public IReadOnlyList<Claim> List(ClaimStatus? status = null, string? adjuster = null) =>

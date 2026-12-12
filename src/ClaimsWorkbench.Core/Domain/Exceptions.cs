@@ -11,3 +11,9 @@ public class ConcurrencyException : Exception
 {
     public ConcurrencyException(string message) : base(message) { }
 }
+
+/// <summary>The requested claim does not exist.</summary>
+public class NotFoundException : DomainException
+{
+    public NotFoundException(string message) : base(message) { }
+}
