@@ -113,3 +113,20 @@ tr.closed td { color: var(--muted); }
 .banner.warn  { background: #fef3c7; color: var(--warn); }
 .banner.ok    { background: #dcfce7; color: var(--ok); }
 .muted { color: var(--muted); font-size: 13px; }
+
+button.danger { color: var(--danger); border-color: var(--danger); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+
+.kv { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.row input { flex: 1; min-width: 120px; }
+
+.panel h3 { margin: 0 0 10px; font-size: 16px; }
+.panel ul { margin: 0; padding-left: 18px; }
+.panel li { margin-bottom: 6px; }
+.back { display: inline-block; margin-bottom: 12px; }
