@@ -20,7 +20,8 @@ builder.Services.AddCors(options => options.AddPolicy("Frontend", policy => poli
     .AllowAnyMethod()));
 
 // Composition root: wire the Core classes together.
-var dbPath = Path.Combine(builder.Environment.ContentRootPath, "App_Data", "claims-db.json");
+var dbPath = builder.Configuration["Database:Path"]
+    ?? Path.Combine(builder.Environment.ContentRootPath, "App_Data", "claims-db.json");
 Directory.CreateDirectory(Path.GetDirectoryName(dbPath)!);
 
 builder.Services.AddSingleton<IClaimRepository>(new JsonClaimRepository(dbPath));
@@ -46,3 +47,4 @@ app.UseCors("Frontend");
 app.MapControllers();
 
 app.Run();
+public partial class Program { }
