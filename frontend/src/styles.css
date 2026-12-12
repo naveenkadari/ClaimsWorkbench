@@ -1,1 +1,115 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #1d4ed8;
+  --danger: #b91c1c;
+  --warn: #b45309;
+  --ok: #15803d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h2 { margin: 0; }
+
+button {
+  font: inherit;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--primary); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+input, select, textarea {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: #111827;
+  color: #fff;
+}
+.topbar a { color: #d1d5db; }
+.topbar a.active { color: #fff; font-weight: 600; }
+.topbar .brand { font-weight: 700; font-size: 18px; color: #fff; }
+.topbar .spacer { flex: 1; }
+.topbar label { font-size: 13px; color: #9ca3af; }
+.topbar input { width: 110px; margin-left: 6px; }
+
+.page { max-width: 1100px; margin: 24px auto; padding: 0 24px; }
+.page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+
+.cards { display: flex; gap: 16px; margin-bottom: 16px; }
+.card {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+.card .label { display: block; color: var(--muted); font-size: 13px; }
+.card .big { font-size: 26px; font-weight: 700; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.filters { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; }
+
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
+th { color: var(--muted); font-weight: 600; background: #f9fafb; }
+td.num, th.num { text-align: right; }
+tr.closed td { color: var(--muted); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e5e7eb;
+}
+.badge.Submitted   { background: #e0e7ff; color: #3730a3; }
+.badge.UnderReview { background: #fef3c7; color: #92400e; }
+.badge.Approved    { background: #dcfce7; color: #166534; }
+.badge.Rejected    { background: #fee2e2; color: #991b1b; }
+.badge.Settled     { background: #ccfbf1; color: #115e59; }
+.badge.Closed      { background: #e5e7eb; color: #374151; }
+.badge.Sent        { background: #dcfce7; color: #166534; }
+.badge.Failed      { background: #fee2e2; color: #991b1b; }
+
+.flag { color: var(--warn); font-weight: 700; margin-left: 4px; cursor: help; }
+
+.banner { padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; }
+.banner.error { background: #fee2e2; color: var(--danger); }
+.banner.warn  { background: #fef3c7; color: var(--warn); }
+.banner.ok    { background: #dcfce7; color: var(--ok); }
+.muted { color: var(--muted); font-size: 13px; }
